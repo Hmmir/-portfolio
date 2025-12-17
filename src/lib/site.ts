@@ -1,5 +1,14 @@
+function normalizeUrl(url: string): string {
+  if (url.startsWith("http://") || url.startsWith("https://")) return url;
+  return `https://${url}`;
+}
+
 export const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+  process.env.NEXT_PUBLIC_SITE_URL
+    ? normalizeUrl(process.env.NEXT_PUBLIC_SITE_URL)
+    : process.env.VERCEL_URL
+      ? normalizeUrl(process.env.VERCEL_URL)
+      : "http://localhost:3000";
 
 export const site = {
   name: "Хасанов Мухаммаджон",
@@ -28,4 +37,3 @@ export const site = {
     },
   },
 } as const;
-
