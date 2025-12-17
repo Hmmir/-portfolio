@@ -1,0 +1,62 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { getCommits } from "@/lib/actions";
+import { site } from "@/lib/site";
+
+interface Commit {
+  repo: string;
+  message: string;
+  url: string;
+}
+
+export default function RecentCommits() {
+  const [commits, setCommits] = useState<Commit[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    getCommits()
+      .then(setCommits)
+      .finally(() => setLoading(false));
+  }, []);
+
+  if (loading) {
+    return (
+      <div className="space-y-2 text-sm">
+        {[...Array(8)].map((_, i) => (
+          <div key={i} className="h-5 bg-background rounded animate-pulse" />
+        ))}
+      </div>
+    );
+  }
+
+  if (commits.length === 0) {
+    return <p className="text-sm text-muted">Нет свежих коммитов.</p>;
+  }
+
+  return (
+    <div className="space-y-2 text-sm overflow-hidden">
+      {commits.map((commit, i) => (
+        <div key={i} className="flex items-center text-muted min-w-0">
+          <a
+            href={`https://github.com/${site.links.github.username}/${commit.repo}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-accent hover:underline shrink-0"
+          >
+            {commit.repo}
+          </a>
+          <span className="mx-1 shrink-0">:</span>
+          <a
+            href={commit.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="truncate hover:text-hover transition-colors min-w-0"
+          >
+            {commit.message}
+          </a>
+        </div>
+      ))}
+    </div>
+  );
+}
