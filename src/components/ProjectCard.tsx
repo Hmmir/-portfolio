@@ -33,7 +33,7 @@ export default function ProjectCard({
   const href = from ? `/projects/${slug}?from=${from}` : `/projects/${slug}`;
 
   return (
-    <Link href={href} className="group">
+    <Link href={href} className="group block h-full">
       {/* Terminal Card */}
       <div className="bg-crust rounded-xl overflow-hidden border border-card-border hover:border-accent transition-colors flex flex-col h-[180px] shadow-lg shadow-accent/10">
         {/* Terminal Header */}

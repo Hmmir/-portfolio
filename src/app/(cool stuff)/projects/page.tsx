@@ -1,4 +1,5 @@
 import ProjectCard from "@/components/ProjectCard";
+import HorizontalCarousel from "@/components/HorizontalCarousel";
 import { projects, getContributors } from "@/lib/projects";
 import type { Metadata } from "next";
 import { site } from "@/lib/site";
@@ -28,17 +29,21 @@ export default async function Projects() {
         </div>
 
         {projectsWithContributors.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <HorizontalCarousel>
             {projectsWithContributors.map((project, index) => (
               <div
                 key={project.slug}
-                className="animate-pop-in hover:scale-[1.02] transition-transform"
-                style={{ animationDelay: `${(index + 1) * 100}ms` }}
+                className="flex-none snap-start basis-[85%] sm:basis-[70%] md:basis-[52%] lg:basis-[42%] xl:basis-[38%]"
               >
-                <ProjectCard {...project} from="projects" />
+                <div
+                  className="animate-pop-in hover:scale-[1.02] transition-transform"
+                  style={{ animationDelay: `${(index + 1) * 100}ms` }}
+                >
+                  <ProjectCard {...project} from="projects" />
+                </div>
               </div>
             ))}
-          </div>
+          </HorizontalCarousel>
         ) : (
           <p className="text-muted text-center py-12">Пока нет проектов.</p>
         )}
